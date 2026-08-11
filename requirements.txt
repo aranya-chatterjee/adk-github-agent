@@ -1,0 +1,16 @@
+# --- runtime -------------------------------------------------------------
+google-adk>=2.6.2
+litellm>=1.95.0          # required by google.adk.models.lite_llm (Groq backend)
+google-genai>=2.17.0     # types.Content / types.Part used by main.py and eval
+requests>=2.32.0
+python-dotenv>=1.2.0
+pydantic>=2.13.0
+
+# --- FastAPI deployment (Topic 10) ---------------------------------------
+fastapi>=0.141.0
+uvicorn[standard]>=0.52.0
+
+# --- prompt optimization (optimize/optimize.py only) ----------------------
+# Not needed to run the agent or the API. Heavy dependency; if you want a
+# slimmer container, drop this line and install it only in your dev venv.
+dspy-ai>=3.3.0
