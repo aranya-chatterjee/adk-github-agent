@@ -5,7 +5,7 @@ Single responsibility: summarize a GitHub issue for a triage report.
 
 from google.adk import Agent
 
-from .config import groq_fast_model
+from .config import groq_model
 from .tools import fetch_github_issue
 
 INSTRUCTION = """You summarize GitHub issues for a triage report.
@@ -22,7 +22,7 @@ do not fabricate a summary from a title alone.
 # Invoked by root via AgentTool, so it never needs to transfer control.
 summarizer_agent = Agent(
     name="issue_summarizer",
-    model=groq_fast_model(),
+    model=groq_model(),
     instruction=INSTRUCTION,
     tools=[fetch_github_issue],
     disallow_transfer_to_parent=True,
